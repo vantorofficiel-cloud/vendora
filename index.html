@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VENDORA | Marketplace</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252525}
+.logo{font-size:28px;font-weight:900;letter-spacing:4px}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:85px 20px 65px}
+.hero h1{font-size:clamp(36px,8vw,65px);letter-spacing:2px;margin-bottom:18px}
+.hero h1 span{color:#999}
+.hero p{color:#aaa;line-height:1.7;margin-bottom:28px}
+.btn{display:inline-block;background:white;color:black;padding:15px 25px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.search{max-width:600px;margin:35px auto 0;display:flex;gap:8px}
+.search input{flex:1;min-width:0;padding:15px;background:#171717;border:1px solid #333;color:white}
+.search button{padding:15px;background:white;border:0;font-weight:bold}
+section{padding:35px 7%}
+h2{font-size:25px;margin-bottom:25px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.category{background:#151515;border:1px solid #292929;padding:25px 10px;text-align:center;color:white}
+.category div{font-size:28px;margin-bottom:12px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.product{background:#151515;border:1px solid #292929;padding:18px}
+.product .photo{height:145px;background:#222;display:grid;place-items:center;font-size:48px;margin-bottom:15px}
+.product p{color:#aaa;font-size:13px;margin:10px 0}
+.price{font-size:20px;font-weight:bold;margin:12px 0}
+.product button{width:100%;padding:12px;background:white;border:0;font-weight:bold;cursor:pointer}
+.sell{background:#151515;text-align:center;padding:45px 20px;margin:25px 7%;border:1px solid #333}
+.sell p{color:#aaa;margin:15px 0 25px}
+footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;font-size:13px}
+.hidden{display:none}
+@media(max-width:500px){nav a{margin-left:8px;font-size:12px}.logo{font-size:22px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">VENDORA.</div>
+<nav>
+<a href="#categories">Explorer</a>
+<a href="#vente">Vendre</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>BUY. SELL. <span>REPEAT.</span></h1>
+<p>La marketplace internationale pour acheter et vendre<br>les objets qui méritent une seconde vie.</p>
+<a href="#produits" class="btn">EXPLORER LE MARKETPLACE</a>
+<div class="search">
+<input id="search" placeholder="Rechercher un objet...">
+<button onclick="searchProducts()">RECHERCHER</button>
+</div>
+</div>
+
+<section id="categories">
+<h2>Explorer les catégories</h2>
+<div class="categories">
+<div class="category"><div>📱</div>Électronique</div>
+<div class="category"><div>👕</div>Mode</div>
+<div class="category"><div>👟</div>Chaussures</div>
+<div class="category"><div>🎮</div>Gaming</div>
+<div class="category"><div>🏠</div>Maison</div>
+<div class="category"><div>⌚</div>Accessoires</div>
+</div>
+</section>
+
+<section id="produits">
+<h2>Articles à découvrir</h2>
+<div class="products" id="productList">
+
+<div class="product">
+<div class="photo">📱</div>
+<h3>Smartphone</h3>
+<p>Exemple de produit</p>
+<div class="price">150 €</div>
+<button onclick="contactSeller('Smartphone')">Contacter le vendeur</button>
+</div>
+
+<div class="product">
+<div class="photo">👟</div>
+<h3>Sneakers</h3>
+<p>Exemple de produit</p>
+<div class="price">80 €</div>
+<button onclick="contactSeller('Sneakers')">Contacter le vendeur</button>
+</div>
+
+<div class="product">
+<div class="photo">🎮</div>
+<h3>Console gaming</h3>
+<p>Exemple de produit</p>
+<div class="price">220 €</div>
+<button onclick="contactSeller('Console gaming')">Contacter le vendeur</button>
+</div>
+
+<div class="product">
+<div class="photo">⌚</div>
+<h3>Montre</h3>
+<p>Exemple de produit</p>
+<div class="price">60 €</div>
+<button onclick="contactSeller('Montre')">Contacter le vendeur</button>
+</div>
+
+</div>
+</section>
+
+<div class="sell" id="vente">
+<h2>Un objet à vendre ?</h2>
+<p>Prépare ton annonce et rejoins l'univers VENDORA.</p>
+<a class="btn" href="mailto:contact@vendora.example?subject=Annonce%20VENDORA">PROPOSER UN OBJET</a>
+</div>
+
+<footer>
+VENDORA © 2026 — Marketplace internationale<br><br>
+Acheter autrement. Vendre intelligemment.
+</footer>
+
+<script>
+function searchProducts(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.product').forEach(p=>{
+  p.classList.toggle('hidden',!p.innerText.toLowerCase().includes(q));
+ });
+ document.getElementById('produits').scrollIntoView({behavior:'smooth'});
+}
+function contactSeller(name){
+ alert("Contact vendeur pour : "+name+". La messagerie sera ajoutée dans une prochaine version.");
+}
+</script>
+
+</body>
+</html>
