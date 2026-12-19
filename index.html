@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,126 +9,475 @@
 body{background:#080808;color:white;font-family:Arial,sans-serif}
 header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252525}
 .logo{font-size:28px;font-weight:900;letter-spacing:4px}
-nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+nav{display:flex;align-items:center}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px;cursor:pointer}
+nav a:hover{color:#aaa}
+
 .hero{text-align:center;padding:85px 20px 65px}
 .hero h1{font-size:clamp(36px,8vw,65px);letter-spacing:2px;margin-bottom:18px}
 .hero h1 span{color:#999}
 .hero p{color:#aaa;line-height:1.7;margin-bottom:28px}
-.btn{display:inline-block;background:white;color:black;padding:15px 25px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
-.search{max-width:600px;margin:35px auto 0;display:flex;gap:8px}
-.search input{flex:1;min-width:0;padding:15px;background:#171717;border:1px solid #333;color:white}
-.search button{padding:15px;background:white;border:0;font-weight:bold}
-section{padding:35px 7%}
-h2{font-size:25px;margin-bottom:25px}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.category{background:#151515;border:1px solid #292929;padding:25px 10px;text-align:center;color:white}
-.category div{font-size:28px;margin-bottom:12px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.product{background:#151515;border:1px solid #292929;padding:18px}
-.product .photo{height:145px;background:#222;display:grid;place-items:center;font-size:48px;margin-bottom:15px}
-.product p{color:#aaa;font-size:13px;margin:10px 0}
-.price{font-size:20px;font-weight:bold;margin:12px 0}
-.product button{width:100%;padding:12px;background:white;border:0;font-weight:bold;cursor:pointer}
+.btn{display:inline-block;background:white;color:black;padding:15px 25px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font-family:Arial,sans-serif;font-size:14px}
+.btn:hover{opacity:.9}
+
+.search{margin-top:25px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.search input{padding:14px 18px;width:min(320px,100%);background:#151515;border:1px solid #333;color:white;border-radius:4px;font-family:Arial,sans-serif}
+.search button{padding:14px 20px;background:white;color:black;border:0;font-weight:bold;cursor:pointer;border-radius:4px;font-family:Arial,sans-serif}
+
+section{padding:40px 7%}
+section h2{font-size:22px;margin-bottom:20px}
+
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
+.category{background:#151515;border:1px solid #252525;padding:20px 10px;text-align:center;border-radius:8px;cursor:pointer;font-size:14px;transition:.2s}
+.category:hover,.category.active{border-color:white}
+.category div{font-size:28px;margin-bottom:8px}
+
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.product{background:#151515;border:1px solid #252525;padding:18px;border-radius:8px;display:flex;flex-direction:column}
+.product.sold{opacity:.7;border-color:#444}
+.photo{font-size:50px;text-align:center;padding:20px 0;background:#0d0d0d;border-radius:6px;margin-bottom:14px}
+.product h3{font-size:18px;margin-bottom:6px}
+.product p{color:#aaa;font-size:14px;margin-bottom:12px}
+.price{font-weight:bold;font-size:18px;margin-bottom:6px}
+.commission-info{color:#888;font-size:12px;margin-bottom:12px;line-height:1.6}
+.commission-info strong{color:#fff}
+.product button{width:100%;padding:12px;background:white;border:0;font-weight:bold;cursor:pointer;border-radius:4px;font-family:Arial,sans-serif;margin-top:auto}
+.product button.sold-btn{margin-top:8px;background:#252525;color:white;border:1px solid #444}
+.badge-sold{background:#333;color:#fff;font-size:11px;padding:4px 8px;display:inline-block;margin-bottom:8px;border-radius:3px;width:fit-content}
+
 .sell{background:#151515;text-align:center;padding:45px 20px;margin:25px 7%;border:1px solid #333}
 .sell p{color:#aaa;margin:15px 0 25px}
+.sell-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-outline{background:transparent;color:white;border:1px solid #555}
+.rule-note{color:#aaa;font-size:13px;margin-top:14px}
+
 footer{text-align:center;padding:30px;color:#777;border-top:1px solid #252525;font-size:13px}
 .hidden{display:none}
-@media(max-width:500px){nav a{margin-left:8px;font-size:12px}.logo{font-size:22px}}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal-box{background:#151515;border:1px solid #333;padding:25px;width:min(430px,100%);text-align:left;max-height:90vh;overflow-y:auto}
+.modal-box h3{margin-bottom:15px;font-size:18px}
+.modal-box label{display:block;font-size:12px;color:#aaa;margin-bottom:6px}
+.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:12px;margin-bottom:12px;background:#080808;border:1px solid #333;color:white;border-radius:4px;font-family:Arial,sans-serif}
+.modal-box input.invalid{border-color:#ff4d4d}
+.modal-box textarea{resize:vertical}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.modal-btns button{padding:10px 16px;border:0;font-weight:bold;cursor:pointer;border-radius:4px;font-family:Arial,sans-serif}
+.btn-grey{background:#333;color:white}
+.btn-white{background:white;color:black}
+
+.dashboard-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #252525;font-size:14px;gap:10px}
+.dashboard-line strong{color:white;text-align:right}
+
+@media(max-width:500px){
+  nav a{margin-left:8px;font-size:12px}
+  .logo{font-size:22px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">VENDORA.</div>
-<nav>
-<a href="#categories">Explorer</a>
-<a href="#vente">Vendre</a>
-</nav>
+  <div class="logo">VENDORA.</div>
+  <nav>
+    <a href="#categories">Explorer</a>
+    <a href="#vente">Vendre</a>
+    <a onclick="openDashboard()">Gains VENDORA</a>
+  </nav>
 </header>
 
 <div class="hero">
-<h1>BUY. SELL. <span>REPEAT.</span></h1>
-<p>La marketplace internationale pour acheter et vendre<br>les objets qui méritent une seconde vie.</p>
-<a href="#produits" class="btn">EXPLORER LE MARKETPLACE</a>
-<div class="search">
-<input id="search" placeholder="Rechercher un objet...">
-<button onclick="searchProducts()">RECHERCHER</button>
-</div>
+  <h1>BUY. SELL. <span>REPEAT.</span></h1>
+  <p>La marketplace internationale pour acheter et vendre<br>
+  les objets qui méritent une seconde vie.</p>
+  <a href="#produits" class="btn">EXPLORER LE MARKETPLACE</a>
+  <div class="search">
+    <input id="search" placeholder="Rechercher un objet..." onkeydown="if(event.key==='Enter')searchProducts()">
+    <button onclick="searchProducts()">RECHERCHER</button>
+  </div>
 </div>
 
 <section id="categories">
-<h2>Explorer les catégories</h2>
-<div class="categories">
-<div class="category"><div>📱</div>Électronique</div>
-<div class="category"><div>👕</div>Mode</div>
-<div class="category"><div>👟</div>Chaussures</div>
-<div class="category"><div>🎮</div>Gaming</div>
-<div class="category"><div>🏠</div>Maison</div>
-<div class="category"><div>⌚</div>Accessoires</div>
-</div>
+  <h2>Explorer les catégories</h2>
+  <div class="categories" id="categoryList"></div>
 </section>
 
 <section id="produits">
-<h2>Articles à découvrir</h2>
-<div class="products" id="productList">
-
-<div class="product">
-<div class="photo">📱</div>
-<h3>Smartphone</h3>
-<p>Exemple de produit</p>
-<div class="price">150 €</div>
-<button onclick="contactSeller('Smartphone')">Contacter le vendeur</button>
-</div>
-
-<div class="product">
-<div class="photo">👟</div>
-<h3>Sneakers</h3>
-<p>Exemple de produit</p>
-<div class="price">80 €</div>
-<button onclick="contactSeller('Sneakers')">Contacter le vendeur</button>
-</div>
-
-<div class="product">
-<div class="photo">🎮</div>
-<h3>Console gaming</h3>
-<p>Exemple de produit</p>
-<div class="price">220 €</div>
-<button onclick="contactSeller('Console gaming')">Contacter le vendeur</button>
-</div>
-
-<div class="product">
-<div class="photo">⌚</div>
-<h3>Montre</h3>
-<p>Exemple de produit</p>
-<div class="price">60 €</div>
-<button onclick="contactSeller('Montre')">Contacter le vendeur</button>
-</div>
-
-</div>
+  <h2>Articles à découvrir</h2>
+  <div class="products" id="productList"></div>
+  <p id="noResult" class="hidden" style="color:#aaa;margin-top:20px;text-align:center;">Aucun article ne correspond à votre recherche.</p>
 </section>
 
 <div class="sell" id="vente">
-<h2>Un objet à vendre ?</h2>
-<p>Prépare ton annonce et rejoins l'univers VENDORA.</p>
-<a class="btn" href="mailto:contact@vendora.example?subject=Annonce%20VENDORA">PROPOSER UN OBJET</a>
+  <h2>Un objet à vendre ?</h2>
+  <p>Prépare ton annonce et rejoins l'univers VENDORA.</p>
+  <div class="sell-actions">
+    <a class="btn" href="#" onclick="openSellModal(event)">PROPOSER UN OBJET</a>
+    <a class="btn btn-outline" href="#" onclick="openDashboard(event)">MES GAINS VENDORA</a>
+  </div>
+  <p class="rule-note">Règle VENDORA : commission obligatoire de 20 % minimum sur chaque vente.</p>
 </div>
 
 <footer>
-VENDORA © 2026 — Marketplace internationale<br><br>
-Acheter autrement. Vendre intelligemment.
+  VENDORA © 2026 - Marketplace internationale<br><br>
+  Acheter autrement. Vendre intelligemment.
 </footer>
 
+<!-- Fenêtre Contacter le vendeur -->
+<div id="contactModal" class="modal hidden">
+  <div class="modal-box">
+    <h3 id="contactTitle">Contacter le vendeur</h3>
+    <input id="buyerName" placeholder="Votre nom">
+    <input id="buyerEmail" type="email" placeholder="Votre email">
+    <textarea id="buyerMsg" rows="3" placeholder="Votre message..."></textarea>
+    <div class="modal-btns">
+      <button class="btn-grey" onclick="closeModal('contactModal')">Annuler</button>
+      <button class="btn-white" onclick="sendContact()">Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fenêtre Proposer un objet -->
+<div id="sellModal" class="modal hidden">
+  <div class="modal-box">
+    <h3>Proposer un objet</h3>
+    <input id="newName" placeholder="Nom de l'objet">
+    <input id="newPrice" type="number" min="1" step="0.01" placeholder="Prix en €" oninput="updateCommissionPreview()">
+
+    <label for="newCommission">Commission VENDORA (%) — obligatoire, minimum 20 %</label>
+    <input id="newCommission" type="number" min="20" max="100" step="1" value="20" required oninput="updateCommissionPreview()">
+
+    <select id="newCat">
+      <option value="Électronique">Électronique</option>
+      <option value="Mode">Mode</option>
+      <option value="Chaussures">Chaussures</option>
+      <option value="Gaming">Gaming</option>
+      <option value="Maison">Maison</option>
+      <option value="Accessoires">Accessoires</option>
+    </select>
+    <input id="newIcon" placeholder="Emoji (ex: 📱)" value="📦">
+    <input id="newDesc" placeholder="Description (ex: Exemple de produit)">
+
+    <div id="commissionPreview" style="color:#aaa;font-size:13px;margin-bottom:12px;line-height:1.6;background:#0d0d0d;padding:10px;border:1px solid #252525;">
+      Commission VENDORA (20 % min.) : <strong>0,00 €</strong><br>
+      Vous recevez : <strong>0,00 €</strong>
+    </div>
+    <div id="commissionError" class="hidden" style="color:#ff6b6b;font-size:12px;margin-bottom:10px;">
+      La commission VENDORA est obligatoire et doit être au minimum de 20 %.
+    </div>
+
+    <div class="modal-btns">
+      <button class="btn-grey" onclick="closeModal('sellModal')">Annuler</button>
+      <button class="btn-white" onclick="addProduct()">Publier</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fenêtre Tableau de bord des gains VENDORA -->
+<div id="dashboardModal" class="modal hidden">
+  <div class="modal-box">
+    <h3>Tableau de bord VENDORA</h3>
+    <p style="color:#aaa;font-size:12px;margin-bottom:14px;line-height:1.5;">
+      Commission obligatoire : <strong style="color:#fff;">20 % minimum</strong> prélevée sur chaque vente.
+    </p>
+    <div id="dashboardContent"></div>
+    <div class="modal-btns" style="margin-top:18px;">
+      <button class="btn-grey" onclick="closeModal('dashboardModal')">Fermer</button>
+    </div>
+  </div>
+</div>
+
 <script>
-function searchProducts(){
- const q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.product').forEach(p=>{
-  p.classList.toggle('hidden',!p.innerText.toLowerCase().includes(q));
- });
- document.getElementById('produits').scrollIntoView({behavior:'smooth'});
+const MIN_COMMISSION_PERCENT = 20; // 20 % minimum obligatoire
+
+const CATEGORIES = [
+  { name: "Électronique", icon: "📱" },
+  { name: "Mode", icon: "👕" },
+  { name: "Chaussures", icon: "👟" },
+  { name: "Gaming", icon: "🎮" },
+  { name: "Maison", icon: "🏠" },
+  { name: "Accessoires", icon: "⌚" }
+];
+
+// Chaque produit a désormais un commissionPercent (>= 20 obligatoire)
+const DEFAULT_PRODUCTS = [
+  { id: 1, name: "Smartphone", desc: "Exemple de produit", price: 150, category: "Électronique", icon: "📱", sold: false, commissionPercent: 20 },
+  { id: 2, name: "Sneakers", desc: "Exemple de produit", price: 80, category: "Chaussures", icon: "👟", sold: false, commissionPercent: 20 },
+  { id: 3, name: "Console gaming", desc: "Exemple de produit", price: 220, category: "Gaming", icon: "🎮", sold: false, commissionPercent: 20 },
+  { id: 4, name: "Montre", desc: "Exemple de produit", price: 60, category: "Accessoires", icon: "⌚", sold: false, commissionPercent: 20 }
+];
+
+let products = JSON.parse(localStorage.getItem("vendora_products_v3")) || DEFAULT_PRODUCTS;
+
+// Sécurité : forcer la règle des 20 % minimum même sur d'anciennes données
+products.forEach(p => {
+  if (typeof p.commissionPercent !== "number" || p.commissionPercent < MIN_COMMISSION_PERCENT) {
+    p.commissionPercent = MIN_COMMISSION_PERCENT;
+  }
+});
+saveProducts();
+
+let activeCategory = null;
+let currentProductId = null;
+
+function saveProducts() {
+  localStorage.setItem("vendora_products_v3", JSON.stringify(products));
 }
-function contactSeller(name){
- alert("Contact vendeur pour : "+name+". La messagerie sera ajoutée dans une prochaine version.");
+
+function renderCategories() {
+  const container = document.getElementById("categoryList");
+  container.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const div = document.createElement("div");
+    div.className = "category" + (activeCategory === cat.name ? " active" : "");
+    div.innerHTML = "<div>" + cat.icon + "</div>" + cat.name;
+    div.onclick = () => filterCategory(cat.name);
+    container.appendChild(div);
+  });
 }
+
+function filterCategory(cat) {
+  activeCategory = (activeCategory === cat) ? null : cat;
+  renderCategories();
+  renderProducts();
+  document.getElementById("produits").scrollIntoView({ behavior: "smooth" });
+}
+
+function searchProducts() {
+  activeCategory = null;
+  renderCategories();
+  renderProducts();
+  document.getElementById("produits").scrollIntoView({ behavior: "smooth" });
+}
+
+function renderProducts() {
+  const list = document.getElementById("productList");
+  const q = document.getElementById("search").value.toLowerCase().trim();
+  list.innerHTML = "";
+
+  const filtered = products.filter(p => {
+    const matchCat = !activeCategory || p.category === activeCategory;
+    const matchSearch = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+
+  document.getElementById("noResult").classList.toggle("hidden", filtered.length > 0);
+
+  filtered.forEach(p => {
+    // Application stricte du minimum obligatoire de 20 %
+    const ratePercent = Math.max(Number(p.commissionPercent) || MIN_COMMISSION_PERCENT, MIN_COMMISSION_PERCENT);
+    p.commissionPercent = ratePercent;
+
+    const commission = p.price * (ratePercent / 100);
+    const sellerPercent = 100 - ratePercent;
+    const net = p.price * (sellerPercent / 100);
+
+    const div = document.createElement("div");
+    div.className = "product" + (p.sold ? " sold" : "");
+    div.innerHTML = `
+      ${p.sold ? '<div class="badge-sold">VENDU — Commission obligatoire prélevée</div>' : ''}
+      <div class="photo">${p.icon || "📦"}</div>
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      <div class="price">${p.price} €</div>
+      <div class="commission-info">
+        Commission VENDORA : <strong>${ratePercent} %</strong> (min. obligatoire 20 %)<br>
+        Soit <strong>${commission.toFixed(2)} €</strong> pour VENDORA<br>
+        Vendeur (${sellerPercent} %) : <strong>${net.toFixed(2)} €</strong>
+      </div>
+      <button onclick="contactSeller(${p.id})">Contacter le vendeur</button>
+      ${!p.sold ? `<button class="sold-btn" onclick="markAsSold(${p.id})">Marquer comme vendu</button>` : ''}
+    `;
+    list.appendChild(div);
+  });
+}
+
+function contactSeller(id) {
+  currentProductId = id;
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("contactTitle").textContent = "Contacter le vendeur — " + p.name;
+  document.getElementById("contactModal").classList.remove("hidden");
+}
+
+function sendContact() {
+  const name = document.getElementById("buyerName").value.trim();
+  const email = document.getElementById("buyerEmail").value.trim();
+  const msg = document.getElementById("buyerMsg").value.trim();
+
+  if (!name || !email || !msg) {
+    alert("Merci de remplir tous les champs.");
+    return;
+  }
+
+  const p = products.find(x => x.id === currentProductId);
+  const ratePercent = p ? Math.max(Number(p.commissionPercent), MIN_COMMISSION_PERCENT) : MIN_COMMISSION_PERCENT;
+  const subject = encodeURIComponent("VENDORA - Intérêt pour : " + (p ? p.name : ""));
+  const body = encodeURIComponent(
+    "Nom : " + name + "\nEmail : " + email +
+    "\n\nMessage :\n" + msg +
+    "\n\n---\nRappel VENDORA : commission obligatoire de " + ratePercent + " % (minimum 20 %)."
+  );
+  window.location.href = "mailto:contact@vendora.example?subject=" + subject + "&body=" + body;
+
+  document.getElementById("buyerName").value = "";
+  document.getElementById("buyerEmail").value = "";
+  document.getElementById("buyerMsg").value = "";
+  closeModal("contactModal");
+}
+
+function markAsSold(id) {
+  const p = products.find(x => x.id === id);
+  if (!p || p.sold) return;
+
+  const ratePercent = Math.max(Number(p.commissionPercent) || MIN_COMMISSION_PERCENT, MIN_COMMISSION_PERCENT);
+  p.commissionPercent = ratePercent;
+
+  const commission = (p.price * ratePercent / 100).toFixed(2);
+  const net = (p.price * (100 - ratePercent) / 100).toFixed(2);
+
+  if (!confirm(
+    "Confirmer la vente de « " + p.name + " » pour " + p.price + " € ?\n\n" +
+    "Commission VENDORA obligatoire (" + ratePercent + " %) : " + commission + " €\n" +
+    "Part vendeur : " + net + " €"
+  )) return;
+
+  p.sold = true;
+  saveProducts();
+  renderProducts();
+  openDashboard();
+}
+
+function updateCommissionPreview() {
+  const price = parseFloat(document.getElementById("newPrice").value) || 0;
+  const rateInput = document.getElementById("newCommission");
+  const rawRate = parseFloat(rateInput.value);
+
+  const isValid = !isNaN(rawRate) && rawRate >= MIN_COMMISSION_PERCENT && rawRate <= 100;
+  rateInput.classList.toggle("invalid", !isValid);
+  document.getElementById("commissionError").classList.toggle("hidden", isValid);
+
+  const effectiveRate = isValid ? rawRate : MIN_COMMISSION_PERCENT;
+  const commission = price * (effectiveRate / 100);
+  const sellerPercent = 100 - effectiveRate;
+  const net = price * (sellerPercent / 100);
+
+  document.getElementById("commissionPreview").innerHTML =
+    "Commission VENDORA (" + effectiveRate + " % min. 20 % obligatoire) : <strong>" + commission.toFixed(2) + " €</strong><br>" +
+    "Vous recevez (" + sellerPercent + " %) : <strong>" + net.toFixed(2) + " €</strong>";
+}
+
+function openSellModal(e) {
+  if (e) e.preventDefault();
+  document.getElementById("newCommission").value = MIN_COMMISSION_PERCENT;
+  updateCommissionPreview();
+  document.getElementById("sellModal").classList.remove("hidden");
+}
+
+function addProduct() {
+  const name = document.getElementById("newName").value.trim();
+  const price = parseFloat(document.getElementById("newPrice").value);
+  const rate = parseFloat(document.getElementById("newCommission").value);
+  const cat = document.getElementById("newCat").value;
+  const icon = document.getElementById("newIcon").value.trim() || "📦";
+  const desc = document.getElementById("newDesc").value.trim() || "Exemple de produit";
+
+  if (!name || isNaN(price) || price <= 0) {
+    alert("Veuillez indiquer un nom et un prix valide.");
+    return;
+  }
+
+  // BLOCAGE STRICT : commission obligatoire >= 20 %
+  if (isNaN(rate) || rate < MIN_COMMISSION_PERCENT || rate > 100) {
+    document.getElementById("newCommission").classList.add("invalid");
+    document.getElementById("commissionError").classList.remove("hidden");
+    alert("Publication impossible : la commission VENDORA est obligatoire et doit être de 20 % minimum.");
+    document.getElementById("newCommission").focus();
+    return;
+  }
+
+  products.unshift({
+    id: Date.now(),
+    name,
+    desc,
+    price,
+    category: cat,
+    icon,
+    sold: false,
+    commissionPercent: rate // >= 20 garanti
+  });
+
+  saveProducts();
+  renderProducts();
+
+  document.getElementById("newName").value = "";
+  document.getElementById("newPrice").value = "";
+  document.getElementById("newDesc").value = "";
+  document.getElementById("newIcon").value = "📦";
+  document.getElementById("newCommission").value = MIN_COMMISSION_PERCENT;
+  updateCommissionPreview();
+
+  closeModal("sellModal");
+  document.getElementById("produits").scrollIntoView({ behavior: "smooth" });
+}
+
+function openDashboard(e) {
+  if (e) e.preventDefault();
+
+  const totalListed = products.reduce((sum, p) => sum + p.price, 0);
+  const soldProducts = products.filter(p => p.sold);
+
+  let totalSold = 0;
+  let totalCommission = 0;
+  let totalSellersNet = 0;
+
+  soldProducts.forEach(p => {
+    const ratePercent = Math.max(Number(p.commissionPercent) || MIN_COMMISSION_PERCENT, MIN_COMMISSION_PERCENT);
+    totalSold += p.price;
+    totalCommission += p.price * (ratePercent / 100);
+    totalSellersNet += p.price * ((100 - ratePercent) / 100);
+  });
+
+  const soldDetails = soldProducts.length
+    ? soldProducts.map(p => {
+        const ratePercent = Math.max(Number(p.commissionPercent), MIN_COMMISSION_PERCENT);
+        const com = p.price * (ratePercent / 100);
+        return `
+          <div class="dashboard-line" style="font-size:12px;color:#aaa;">
+            <span>${p.name} (${p.price} € — ${ratePercent} %)</span>
+            <strong>+${com.toFixed(2)} €</strong>
+          </div>
+        `;
+      }).join("")
+    : '<p style="color:#777;font-size:12px;padding:8px 0;">Aucune vente réalisée pour le moment.</p>';
+
+  document.getElementById("dashboardContent").innerHTML = `
+    <div class="dashboard-line"><span>Annonces en ligne</span><strong>${products.length}</strong></div>
+    <div class="dashboard-line"><span>Valeur totale des annonces</span><strong>${totalListed.toFixed(2)} €</strong></div>
+    <div class="dashboard-line"><span>Ventes réalisées</span><strong>${soldProducts.length}</strong></div>
+    <div class="dashboard-line"><span>Volume total des ventes</span><strong>${totalSold.toFixed(2)} €</strong></div>
+    <div class="dashboard-line"><span>Reversé aux vendeurs</span><strong>${totalSellersNet.toFixed(2)} €</strong></div>
+    <div class="dashboard-line" style="border-bottom:0;font-size:16px;padding-top:14px;">
+      <span><strong>GAINS VENDORA (20 % min. obligatoire)</strong></span>
+      <strong>${totalCommission.toFixed(2)} €</strong>
+    </div>
+    <div style="margin-top:14px;">
+      <p style="font-size:12px;color:#aaa;margin-bottom:6px;">Détail des commissions par vente :</p>
+      ${soldDetails}
+    </div>
+  `;
+
+  document.getElementById("dashboardModal").classList.remove("hidden");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+// Initialisation
+renderCategories();
+renderProducts();
+updateCommissionPreview();
 </script>
 
 </body>
